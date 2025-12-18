@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onActivated, ref } from 'vue'
+
 import { PGlite } from '@electric-sql/pglite'
 import { live } from '@electric-sql/pglite/live'
 
@@ -15,9 +16,12 @@ await PGliteDB.exec(`
     id SERIAL PRIMARY KEY,
     task TEXT
   );
-  INSERT INTO todo (task) VALUES ('task');
 `)
-todo.value = await PGliteDB.exec('SELECT * FROM todo;')
+
+onActivated(async () => {
+  await PGliteDB.sql`INSERT INTO todo (task) VALUES ('task');`
+  todo.value = await PGliteDB.exec('SELECT * FROM todo;')
+})
 </script>
 
 <template>
