@@ -13,7 +13,6 @@
     "@electric-sql/pglite": "^0.3.14",
     "@electric-sql/pglite-vue": "^0.2.32",
     "nuxt": "^4.2.2",
-    "nuxt-security": "2.5.0",
     "vue": "^3.5.25",
     "vue-router": "^4.6.4"
   }
